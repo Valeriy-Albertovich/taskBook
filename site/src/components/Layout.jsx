@@ -61,7 +61,7 @@ export default function Layout() {
     <>
       <header className="topbar">
         <Link to="/" className="brand">
-            <span className="brand-mark">&lt;/&gt;</span> по полочкам
+            <span className="brand-mark">&lt;/&gt;</span>чисто по полочкам
         </Link>
         <span className="tagline">Учебник по C++ и Arduino</span>
         <div className="search">
@@ -86,7 +86,7 @@ export default function Layout() {
           <NavGroup icon="☑" title="Задачи" items={taskItems} visible={mainTopics.length} />
           <div className="side-note">
             <strong>Разбирайтесь. Пробуйте. Пишите сами.</strong>
-            <span>Теория и практика без готовых решений задач.</span>
+            <span>Давайте мозги не делайте, все и так понятно.</span>
           </div>
         </aside>
         <main className="main">

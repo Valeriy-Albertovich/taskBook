@@ -1,3 +1,4 @@
+import remarkGfm from "remark-gfm";
 import ReactMarkdown from "react-markdown";
 
 const LANGS = { cpp: "C++", c: "C", txt: "Вывод" };
@@ -38,12 +39,19 @@ const components = {
       </aside>
     );
   },
+  table({ children }) {
+    return (
+      <div className="table-wrap">
+        <table>{children}</table>
+      </div>
+    );
+  },
 };
 
 export default function Markdown({ children }) {
   return (
     <div className="md">
-      <ReactMarkdown components={components}>{children}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>{children}</ReactMarkdown>
     </div>
   );
 }

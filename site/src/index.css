@@ -175,3 +175,10 @@ a { color: var(--accent); text-decoration: none; }
 .tile.accent { border-color: var(--accent); }
 .tile small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
 .tile strong { font-size: 16px; font-weight: 600; }
+
+/* таблицы в теории */
+.table-wrap { overflow-x: auto; margin: 18px 0 22px; border: 1px solid var(--line); border-radius: 12px; }
+.md table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.md th { text-align: left; font-weight: 600; color: var(--text); background: var(--side); padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.md td { padding: 10px 16px; color: var(--body); border-bottom: 1px solid var(--line); }
+.md tbody tr:last-child td { border-bottom: 0; }
