@@ -4,7 +4,7 @@ const all = Object.values(files).filter((t) => t.slug);
 // Основные темы, в нужном порядке. Всё, чего тут нет, уходит в «Доп. темы».
 const MAIN = [
   "begin", "integer", "boolean", "if", "case", "for", "while",
-  "series", "minmax", "func", "array", "matrix", "string",
+  "func", "array", "matrix", "string",
 ];
 
 export const mainTopics = MAIN.map((s) => all.find((t) => t.slug === s)).filter(Boolean);

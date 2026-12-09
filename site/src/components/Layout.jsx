@@ -50,6 +50,7 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 export default function Layout() {
   const basket = useBasket();
+  const [menu, setMenu] = useState(false);
 
   const taskItems = [...mainTopics, ...extraTopics].map((t) => ({
     to: `/topic/${t.slug}`,
@@ -60,19 +61,25 @@ export default function Layout() {
   return (
     <>
       <header className="topbar">
+        <button className="burger" onClick={() => setMenu(!menu)} aria-label="Меню">☰</button>
         <Link to="/" className="brand">
-            <span className="brand-mark">&lt;/&gt;</span>чисто по полочкам
+          <span className="brand-mark">&lt;/&gt;</span>
+          <span className="brand-text">чисто по полочкам</span>
         </Link>
         <span className="tagline">Учебник по C++ и Arduino</span>
         <div className="search">
-            <Search />
-            <Link className="basket-btn" to="/current">Подборка({basket.length})</Link>
+          <Search />
+          <Link className="basket-btn" to="/current">Подборка({basket.length})</Link>
         </div>
         <ThemeToggle />
-        </header>
+      </header>
 
       <div className="shell">
-        <aside className="sidebar">
+        {menu && <div className="overlay" onClick={() => setMenu(false)} />}
+        <aside
+          className={`sidebar${menu ? " open" : ""}`}
+          onClick={(e) => e.target.closest("a") && setMenu(false)}
+        >
           <div className="nav-label">СОДЕРЖАНИЕ</div>
           {SECTIONS.map((s) => (
             <NavGroup
